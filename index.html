@@ -7,6 +7,14 @@
   <meta name="description" content="Zero-subscription offline POS register, 50/30/20 budget planner, and interactive AI prompt tools. Pay once, own forever." />
   <meta property="og:title" content="CursorLab — Offline Business, Finance & AI Prompt Tools" />
   <meta property="og:description" content="Zero subscriptions. 100% offline web apps, automated Excel kits & AI prompt vaults. Pay once, own forever." />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZYBP6LCY1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6ZYBP6LCY1');
+  </script>
   <style>
     :root {
       --bg: #070b14;
@@ -553,7 +561,12 @@
       window._tt = setTimeout(() => t.classList.remove('show'), 2300);
     }
 
+    function track(ev, params) {
+      if (typeof window.gtag === 'function') window.gtag('event', ev, params || {});
+    }
+
     function copyCode(code) {
+      track('copy_promo_code', { promo_code: code });
       navigator.clipboard.writeText(code).then(() => toast('Kode ' + code + ' berhasil disalin!')).catch(() => toast('Kode: ' + code));
     }
 
@@ -567,9 +580,11 @@
         ? '🔥 Promo Launch: Diskon 30% untuk semua produk USD di Gumroad pakai kode'
         : '🔥 Global Launch Promo: 30% OFF all Gumroad USD tools with code';
       localStorage.setItem('cl_lang', lang);
+      track('select_language', { language: lang });
     }
 
     function openOrder(prodName, price) {
+      track('begin_local_order', { item_name: prodName, price_label: price });
       const msg = `Halo CursorLab! Saya mau order:\n- Produk: ${prodName}\n- Harga Promo: ${price}\n- Pembayaran: Transfer BCA\n- Email pengiriman file: [isi email kamu]`;
       document.getElementById('order-msg').textContent = msg;
       document.getElementById('mailto-btn').href = `mailto:mahendradaffareza@gmail.com?subject=${encodeURIComponent('Order ' + prodName)}&body=${encodeURIComponent(msg)}`;
@@ -581,9 +596,14 @@
     }
 
     function copyOrder() {
+      track('copy_order_format', { channel: 'local_bca' });
       const txt = document.getElementById('order-msg').textContent;
       navigator.clipboard.writeText(txt).then(() => toast('Format order tersalin! Tinggal paste ke DM TikTok / Email.'));
     }
+
+    document.querySelectorAll('a[href*="gumroad.com"]').forEach(a => {
+      a.addEventListener('click', () => track('click_gumroad_cta', { destination: a.href, label: a.textContent.trim() }));
+    });
 
     // Auto-detect visitor language (default ID for Indonesian browsers, EN for international)
     const saved = localStorage.getItem('cl_lang');
