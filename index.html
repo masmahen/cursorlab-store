@@ -205,7 +205,26 @@
     .toast.show { opacity: 1; }
 
     .hidden { display: none !important; }
-    @media (max-width: 760px) { .trust { grid-template-columns: repeat(2, 1fr); } }
+    .demo-card {
+      background: linear-gradient(180deg, rgba(124,58,237,0.14), rgba(17,24,39,0.95));
+      border: 1.5px solid rgba(139,92,246,0.55);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 0 0 46px;
+    }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; margin-top: 16px; }
+    .demo-in, .demo-sel {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: #090e1a; color: #fff;
+      font-size: 14px; font-family: inherit; margin-bottom: 10px;
+    }
+    .demo-out {
+      background: #070b14; border: 1px solid #3b4b68; border-radius: 11px;
+      padding: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px; color: #e2e8f0; white-space: pre-wrap; min-height: 150px;
+      line-height: 1.55; margin-bottom: 10px;
+    }
+    @media (max-width: 760px) { .trust { grid-template-columns: repeat(2, 1fr); } .demo-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -244,6 +263,33 @@
         <div class="trust-item"><strong>Data Privat</strong>Tersimpan aman di perangkatmu</div>
         <div class="trust-item"><strong>Kirim Cepat</strong>File langsung dikirim setelah bayar</div>
       </div>
+
+      <!-- LIVE MINI DEMO (ID) -->
+      <section class="demo-card" id="demo-id">
+        <span class="tag tag-amber">⚡ COBA GRATIS SEKARANG • LIVE MINI DEMO</span>
+        <h2 style="font-size:22px;font-weight:900;margin-bottom:4px;">Tes Generator Prompt Foto Produk Studio (1 Klik)</h2>
+        <p style="font-size:13.5px;color:var(--muted);">Ketik nama produkmu di bawah, klik generate, lalu copy & paste ke Gemini atau ChatGPT bareng foto HP produkmu!</p>
+        <div class="demo-grid">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Nama Produk Kamu</label>
+            <input class="demo-in" id="demo-id-name" value="Es Kopi Susu Gula Aren dalam cup bening 16oz" />
+            <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Gaya Foto Studio</label>
+            <select class="demo-sel" id="demo-id-style">
+              <option value="cafe">Aesthetic Meja Kayu Cafe & Sinar Matahari Pagi</option>
+              <option value="minimal">Studio Minimalis Putih Bersih (Katalog Shopee/Tokped)</option>
+              <option value="moody">Dark Moody Mewah & Dramatis</option>
+            </select>
+            <button class="btn btn-indigo btn-block" onclick="runDemo('id')">⚡ Generate Prompt Foto Gratis</button>
+          </div>
+          <div>
+            <div class="demo-out" id="demo-id-out"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;" onclick="copyDemo('id')">📋 Copy Prompt Gratis</button>
+              <button class="btn btn-ghost" onclick="openOrder('PromptStudio UMKM — Interactive AI Prompt Builder', 'Rp 19.000')">Buka Full App (Rp 19rb) →</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="produk-id">
         <div class="sec-head">
@@ -374,6 +420,33 @@
         <div class="trust-item"><strong>100% Private</strong>No bank logins, no cloud tracking</div>
         <div class="trust-item"><strong>Instant Access</strong>Automatic download via Gumroad</div>
       </div>
+
+      <!-- LIVE MINI DEMO (EN) -->
+      <section class="demo-card" id="demo-en">
+        <span class="tag tag-indigo">⚡ TRY IT FREE • LIVE MINI DEMO</span>
+        <h2 style="font-size:22px;font-weight:900;margin-bottom:4px;">Test the Studio Product Photo Prompt Engine (1-Click)</h2>
+        <p style="font-size:13.5px;color:var(--muted);">Type any product below, generate a pro 4-element prompt for free, and paste it into ChatGPT or Gemini with a phone snapshot.</p>
+        <div class="demo-grid">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Your Product Name</label>
+            <input class="demo-in" id="demo-en-name" value="Artisan Cold Brew Coffee in frosted glass bottle 12oz" />
+            <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Studio Lighting & Scene</label>
+            <select class="demo-sel" id="demo-en-style">
+              <option value="cafe">Warm Rustic Wooden Table & Golden-Hour Light</option>
+              <option value="minimal">Pure Minimalist E-Commerce White Studio</option>
+              <option value="moody">Dark Slate Luxury Editorial & Rim Light</option>
+            </select>
+            <button class="btn btn-indigo btn-block" onclick="runDemo('en')">⚡ Generate Free Photo Prompt</button>
+          </div>
+          <div>
+            <div class="demo-out" id="demo-en-out"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;" onclick="copyDemo('en')">📋 Copy Free Prompt</button>
+              <a href="https://cursorlab.gumroad.com/l/promptstudio-pro" target="_blank" class="btn btn-ghost">Unlock Full App ($4.90 w/ LAUNCH30) →</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section>
         <div class="sec-head">
@@ -626,6 +699,31 @@
     document.querySelectorAll('a[href*="gumroad.com"]').forEach(a => {
       a.addEventListener('click', () => track('click_gumroad_cta', { destination: a.href, label: a.textContent.trim() }));
     });
+
+    function runDemo(lang, silent) {
+      const name = document.getElementById('demo-' + lang + '-name').value.trim() || (lang === 'id' ? 'Es Kopi Susu Gula Aren 16oz' : 'Artisan Cold Brew Bottle 12oz');
+      const style = document.getElementById('demo-' + lang + '-style').value;
+      const styles = {
+        cafe: 'warm rustic oak cafe table, soft morning golden-hour window sunlight with delicate leaf shadows, cozy artisan background with creamy bokeh',
+        minimal: 'seamless pure off-white minimalist studio backdrop, diffused commercial softbox lighting, subtle natural contact shadow, ultra-clean e-commerce catalog look',
+        moody: 'dark slate charcoal luxury studio backdrop, dramatic rim lighting highlighting contours and material grain, high-end editorial ad aesthetic'
+      };
+      const out = `Professional commercial product photography of ${name}.\nSetting & Lighting: ${styles[style]}.\nCamera & Quality: Shot on 85mm f/2.8 lens, razor-sharp focus, natural true-to-life colors, preserve exact original packaging label and proportions from uploaded phone photo, zero distorted text, 8k photorealistic advertising grade, 1:1 square.`;
+      document.getElementById('demo-' + lang + '-out').textContent = out;
+      if (!silent) {
+        track('try_live_demo', { language: lang, style: style });
+        toast(lang === 'id' ? 'Prompt studio berhasil dibuat! Tinggal copy.' : 'Pro prompt generated! Ready to copy.');
+      }
+    }
+
+    function copyDemo(lang) {
+      const txt = document.getElementById('demo-' + lang + '-out').textContent;
+      track('copy_demo_prompt', { language: lang });
+      navigator.clipboard.writeText(txt).then(() => toast(lang === 'id' ? 'Prompt gratis tersalin! Paste ke Gemini/ChatGPT.' : 'Free prompt copied! Paste into ChatGPT or Gemini.'));
+    }
+
+    runDemo('id', true);
+    runDemo('en', true);
 
     // Auto-detect visitor language (default ID for Indonesian browsers, EN for international)
     const saved = localStorage.getItem('cl_lang');
